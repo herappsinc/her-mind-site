@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Her Apps Inc</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-title" content="Her Apps">
+<meta name="theme-color" content="#3B2560">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<script>
+  // Opened from the home screen: go straight to the office.
+  (function () {
+    var OFFICE = 'https://claude.ai/artifact/1FWt8h9EcL5XXzfasWS4BQ';
+    if (/[?&]go=1/.test(location.search)) { location.replace(OFFICE); return; }
+    // First visit: make the address the home-screen icon will keep end in ?go=1.
+    try { history.replaceState(null, '', location.pathname + '?go=1'); } catch (e) {}
+  })();
+</script>
+<style>
+  :root { color-scheme: light dark; --bg: #F6F1EA; --ink: #2B2433; --soft: #6B6275; --plum: #4A2F73; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15101C; --ink: #F3EEF8; --soft: #B9AFC6; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 17px/1.5 -apple-system, system-ui, sans-serif; display: grid; place-items: center; padding: 32px max(6vw, 20px); }
+  main { max-width: 420px; text-align: center; }
+  img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  h1 { font: 600 28px/1.1 Georgia, serif; margin: 18px 0 6px; }
+  p { color: var(--soft); margin: 0 0 18px; }
+  ol { text-align: left; padding-left: 22px; margin: 0 0 22px; }
+  li { margin: 6px 0; }
+  a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 14px; background: var(--plum); color: #fff; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="Her Apps Inc logo">
+  <h1>Her Apps Inc</h1>
+  <p>Put the office on your home screen with this logo.</p>
+  <ol>
+    <li>Tap the Share button in Safari.</li>
+    <li>Tap <b>Add to Home Screen</b>.</li>
+    <li>If you see <b>Open as Web App</b>, switch it off so the office opens where you're already signed in to Claude.</li>
+    <li>Tap <b>Add</b>.</li>
+  </ol>
+  <a class="btn" href="https://claude.ai/artifact/1FWt8h9EcL5XXzfasWS4BQ">Open the office</a>
+</main>
+</body>
+</html>
