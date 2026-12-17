@@ -3,34 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Her Mind</title>
-<meta name="description" content="Your second brain that knows you. Tell it anything, and it keeps your days in order.">
+<title>Her Mind: your whole day on one timeline</title>
+<meta name="description" content="Your calendar, to-dos and routines on one timeline, with your free time shown. Lists, notes and habits that stay organised. Free to start on iPhone.">
 <meta name="apple-itunes-app" content="app-id=6836582992">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
+<meta name="theme-color" content="#F5F5FC">
+<meta property="og:title" content="Her Mind: your whole day on one timeline">
+<meta property="og:description" content="Your calendar, to-dos and routines on one timeline. Say it once, and let it find the time. Free to start on iPhone.">
+<meta property="og:image" content="https://herappsinc.github.io/her-mind-site/img/today.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,500&display=swap">
 <style>
-/* Layout: one centred column, 1080px max; legal pages narrow to 68ch for reading */
-:root{--ground:#F4F2FA;--card:#FFFFFF;--ink:#1F1B30;--muted:#5F5A73;--line:#E3DEF0;--accent:#5B4BB0;--accent-soft:#ECE8FB;--hero-a:#E9E0FC;--hero-b:#D6C9F8;--hero-c:#C6D4F7;--sun:#A8730F;--sun-bg:#FBF0D8;
-  --serif:'Fraunces','Iowan Old Style',Georgia,serif;--sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--shadow:0 1px 2px rgba(50,40,100,.05),0 18px 40px -16px rgba(95,80,180,.28)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#131116;--card:#1E1B22;--ink:#F2EEF6;--muted:#B0A9BC;--line:#35303D;--accent:#BDB0F4;--accent-soft:#2C2842;--hero-a:#3D2738;--hero-b:#30243F;--hero-c:#252848;--sun:#EBC27A;--sun-bg:#33291A;--shadow:0 0 0 1px rgba(255,255,255,.06),0 18px 40px -14px rgba(0,0,0,.7);color-scheme:dark}}
-:root[data-theme="dark"]{--ground:#131116;--card:#1E1B22;--ink:#F2EEF6;--muted:#B0A9BC;--line:#35303D;--accent:#BDB0F4;--accent-soft:#2C2842;--hero-a:#3D2738;--hero-b:#30243F;--hero-c:#252848;--sun:#EBC27A;--sun-bg:#33291A;--shadow:0 0 0 1px rgba(255,255,255,.06),0 18px 40px -14px rgba(0,0,0,.7);color-scheme:dark}
+/* Her Mind calmer look: Inter type, Lora headlines (as on the App Store pictures), soft lavender ground, white cards.
+   Layout: one centred column, 1120px max; legal pages narrow to 68ch for reading. */
+:root{--ground:#F5F5FC;--card:#FFFFFF;--ink:#1C1B22;--muted:#5A5866;--faint:#8E8C9B;--line:rgba(28,27,34,.08);--accent:#6C60D6;--accent-ink:#5C4FC6;--accent-soft:#ECE9FC;--chip:#EEEDF4;--grid:rgba(110,95,200,.07);
+  --hero-1:#E9E5FC;--hero-2:#F1EEFD;--glow-a:rgba(203,190,255,.7);--glow-b:rgba(178,196,255,.5);
+  --serif:'Lora','Iowan Old Style',Georgia,serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(40,30,90,.04),0 14px 34px -18px rgba(70,60,150,.30);--shadow-lg:0 2px 6px rgba(40,30,90,.05),0 30px 60px -22px rgba(70,50,170,.38)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#121014;--card:#1F1C22;--ink:#F2F2F4;--muted:#A3A3AB;--faint:#7A7882;--line:rgba(255,255,255,.08);--accent:#B5AEF5;--accent-ink:#C2B9FA;--accent-soft:#2A2640;--chip:#29262D;--grid:rgba(255,255,255,.035);
+  --hero-1:#1A1622;--hero-2:#121014;--glow-a:rgba(90,60,140,.40);--glow-b:rgba(120,70,170,.25);--shadow:0 0 0 1px rgba(255,255,255,.06);--shadow-lg:0 0 0 1px rgba(255,255,255,.07),0 30px 60px -20px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--ground:#121014;--card:#1F1C22;--ink:#F2F2F4;--muted:#A3A3AB;--faint:#7A7882;--line:rgba(255,255,255,.08);--accent:#B5AEF5;--accent-ink:#C2B9FA;--accent-soft:#2A2640;--chip:#29262D;--grid:rgba(255,255,255,.035);
+  --hero-1:#1A1622;--hero-2:#121014;--glow-a:rgba(90,60,140,.40);--glow-b:rgba(120,70,170,.25);--shadow:0 0 0 1px rgba(255,255,255,.06);--shadow-lg:0 0 0 1px rgba(255,255,255,.07),0 30px 60px -20px rgba(0,0,0,.7);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-header.top{padding-block:18px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.top{padding-block:18px;position:relative;z-index:2}
+main{position:relative;z-index:1}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:500 21px/1 var(--serif)}
-.logo{width:34px;height:34px;flex:none}
-nav.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 21px/1 var(--serif);letter-spacing:-.01em}
+.logo{width:34px;height:34px;flex:none;border-radius:9px;box-shadow:0 0 0 1px rgba(108,96,214,.12)}
+nav.links{display:flex;gap:20px;flex-wrap:wrap;font-size:14.5px;font-weight:500}
 nav.links a{color:var(--muted);text-decoration:none}
 nav.links a:hover,nav.links a[aria-current]{color:var(--ink)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;text-wrap:balance;margin:0}
-.hero{padding-block:28px 64px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.04}
-.hero p.lede{font-size:19px;color:var(--muted);max-width:34ch;margin:18px 0 26px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;text-wrap:balance;margin:0}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--accent-ink)}
+.kicker{font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.note{font-size:14px;color:var(--muted)}
+/* hero: soft lavender glow and a faint grid, like the App Store pictures */
+.hero-bg{position:absolute;left:0;right:0;top:0;height:980px;z-index:0;background:radial-gradient(55% 60% at 88% 35%,var(--glow-b),transparent 70%),radial-gradient(60% 70% at 8% 0%,var(--glow-a),transparent 70%),linear-gradient(var(--hero-1),var(--hero-2) 70%,var(--ground))}
+.hero-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);pointer-events:none}
+.hero{position:relative;padding-block:24px 72px}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,6.6vw,72px);line-height:1.03}
+.hero p.lede{font-size:19px;line-height:1.55;color:var(--muted);max-width:39ch;margin:20px 0 28px}
 .cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 /* Official Apple badge; if Apple's image host fails, the text pill shows instead */
 .badge{display:inline-block;border-radius:10px;text-decoration:none;flex:none}
@@ -39,29 +57,90 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;text-wra
 .badge span svg{width:20px;height:20px}
 .badge.nobadge img{display:none}
 .badge.nobadge span{display:inline-flex}
-.note{font-size:14px;color:var(--muted)}
-.note.trial{margin:12px 0 0;max-width:40ch}
-.shot{justify-self:center;width:min(320px,100%);border-radius:44px;padding:10px;background:#1F1B30;box-shadow:var(--shadow)}
-.shot img{display:block;width:100%;height:auto;border-radius:35px}
-.band{background:radial-gradient(90% 120% at 0% 0%,var(--hero-a),transparent 60%),linear-gradient(135deg,var(--hero-b),var(--hero-c));}
-section.feat{padding-block:56px}
-.feat .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.fcard{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
-.fcard h3{font-size:24px}
-.fcard p{margin:0;color:var(--muted)}
-.fcard .say{font-family:var(--serif);font-size:17px;color:var(--ink);background:var(--accent-soft);border-radius:16px 16px 16px 4px;padding:10px 14px;align-self:flex-start;max-width:100%}
-.kicker{font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.note.trial{margin:14px 0 0;max-width:44ch}
+.tile{border-radius:32px;overflow:hidden;box-shadow:var(--shadow-lg);background:var(--card);line-height:0}
+.tile img{display:block;width:100%;height:auto}
+.hero .tile{justify-self:center;width:min(440px,100%)}
+/* three promises */
+.promise{padding-block:8px 24px}
+.promise .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.promise .wrap>div{background:var(--card);border-radius:22px;padding:20px 22px;box-shadow:var(--shadow)}
+.promise h3{font-size:21px;margin:10px 0 4px}
+.promise p{margin:0;color:var(--muted);font-size:15px}
+/* plan chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans);letter-spacing:.02em;padding:6px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip.lite{background:var(--accent-soft);color:var(--accent-ink)}
+.chip.pro{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip.pro{color:#141318}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip.pro{color:#141318}}
+/* features: one row each, text beside a picture */
+section.feat{padding-block:56px 24px}
+.sec-h{max-width:760px;margin-bottom:12px}
+.sec-h h2,.plans h2,.trust h2{font-size:clamp(32px,4.6vw,46px);line-height:1.08}
+.sec-p{color:var(--muted);font-size:17px;max-width:52ch;margin:14px 0 0}
+.frow{display:grid;grid-template-columns:1fr minmax(0,400px);gap:56px;align-items:center;padding-block:44px;border-bottom:1px solid var(--line)}
+.frow:last-of-type{border-bottom:0}
+.frow:nth-of-type(even){grid-template-columns:minmax(0,400px) 1fr}
+.frow:nth-of-type(even) .ftext{order:2}
+.ftext .num{font:600 13px/1 var(--sans);color:var(--faint);margin-right:10px}
+.ftext h3{font-size:clamp(28px,3.4vw,36px);line-height:1.12;margin:14px 0 12px}
+.ftext p{margin:0;color:var(--muted);font-size:17px;max-width:46ch}
+.say{font-size:16px;color:var(--ink);background:var(--card);box-shadow:var(--shadow);border-radius:18px 18px 18px 6px;padding:12px 16px;display:inline-block;margin:4px 0 16px;max-width:100%}
+.fvis .tile{width:min(400px,100%);margin-inline:auto}
+/* drawn cards for the timeline and Find a time rows */
+.mock{background:var(--card);border-radius:28px;box-shadow:var(--shadow-lg);padding:22px 20px;font-size:14px;width:min(400px,100%);margin-inline:auto}
+.mock .mh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:12px}
+.mock .mh span{font-weight:500;color:var(--faint);font-size:13px}
+.tl{display:grid;grid-template-columns:46px 1fr;row-gap:7px;align-items:center}
+.tl .t{color:var(--faint);font-size:12.5px;font-variant-numeric:tabular-nums}
+.tl .r{border-radius:10px;padding:7px 11px;background:var(--accent-soft);font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;gap:8px}
+.tl .r small{font-weight:500;color:var(--muted);font-size:12px}
+.tl .r.cal{background:rgba(63,127,230,.12)}
+.tl .r.todo{background:var(--chip)}
+.tl .r.tall{padding-block:12px}
+.tl .free{border:1.5px dashed rgba(108,96,214,.35);background:transparent;color:var(--accent-ink);font-weight:600}
+.tl .free b{font:600 12px/1 var(--sans);background:var(--accent);color:#fff;border-radius:999px;padding:5px 9px}
+.fit{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:22px;box-shadow:var(--shadow-lg);padding:14px 16px;margin:16px -6px 0;position:relative}
+.fit .ic{width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.fit .ic svg{width:20px;height:20px}
+.fit .tx{flex:1;min-width:0}
+.fit .tx b{display:block;font-size:16px}
+.fit .tx span{color:var(--muted);font-size:13.5px}
+.fit .ok{font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:12px;padding:8px 11px;white-space:nowrap;font-size:14px}
+.tl .r.new{background:var(--accent);color:#fff}
+.tl .r.new small{color:rgba(255,255,255,.8)}
+:root[data-theme="dark"] .tl .r.new{color:#141318}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tl .r.new{color:#141318}:root:not([data-theme="light"]) .tl .r.new small{color:rgba(20,19,24,.7)}}
+.also{padding-block:8px 56px}
+.also .box{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+.also h3{font-size:22px;margin-bottom:14px}
+.also ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.also li{background:var(--chip);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500}
+.also li .chip{margin-left:6px;padding:3px 7px;font-size:11px}
+.also p{margin:16px 0 0;color:var(--muted);font-size:15px}
+/* plans */
 section.plans{padding-block:64px}
-.plans h2,.trust h2{font-size:clamp(30px,4.4vw,42px)}
-.plans .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}
-.plan{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
-.plan.pro{outline:2px solid var(--accent)}
-.plan .p{font:500 34px/1 var(--serif)}
-.plan .p small{font:14px var(--sans);color:var(--muted)}
-.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.plan li{display:flex;gap:9px}
-.plan li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:10px}
-.pill{align-self:flex-start;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sun-bg);color:var(--sun)}
+.plans .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;align-items:start}
+.plan{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.plan.pro{box-shadow:0 0 0 2px var(--accent),var(--shadow-lg)}
+.plan .ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plan h3{font-size:26px}
+.plan .p{font:600 36px/1 var(--serif);margin-top:6px}
+.plan .p small{font:500 14px var(--sans);color:var(--muted)}
+.plan .sub{font-size:14px;color:var(--muted);margin:-2px 0 6px}
+.plan .plus{font-weight:600;font-size:14.5px;margin:4px 0 0}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px}
+.plan li{position:relative;padding-left:17px}
+.plan li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.plan li b{font-weight:600}
+.small{font-size:13.5px;color:var(--muted);max-width:80ch;margin:20px 0 0}
+details.compare{margin-top:24px}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--accent-soft)}
+td:not(:first-child),th:not(:first-child){text-align:center}
+.doc td:not(:first-child),.doc th:not(:first-child){text-align:left}
 section.trust{padding-block:12px 64px}
 .trust .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
 .trust .grid div{border-top:1px solid var(--line);padding-top:14px}
@@ -70,66 +149,170 @@ section.trust{padding-block:12px 64px}
 footer{border-top:1px solid var(--line);padding-block:28px 40px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted)}
+/* legal and help pages */
 .doc{max-width:720px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:20px 72px}
-.doc h1{font-size:clamp(34px,5vw,48px);line-height:1.1}
+.doc h1{font-size:clamp(36px,5vw,50px);line-height:1.1}
 .doc .upd{color:var(--muted);font-size:14px;margin:10px 0 28px}
-.doc h2{font-size:24px;margin:36px 0 10px}
-.doc h3{font-size:18px;margin:22px 0 6px;font-family:var(--sans);font-weight:600;letter-spacing:0}
+.doc h2{font-size:25px;margin:38px 0 10px}
+.doc h3{font-size:17px;margin:22px 0 6px;font-family:var(--sans);font-weight:600;letter-spacing:0}
 .doc p,.doc li{max-width:68ch}
 .doc .lead{font-size:18px;color:var(--muted)}
-.tbl{overflow-x:auto;margin:14px 0}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font-weight:600;background:var(--accent-soft)}
 details{background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);margin:10px 0}
 summary{cursor:pointer;font-weight:600}
 details p,details ol,details ul{margin:10px 0 2px}
 .mail{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-weight:600}
 .mail code{font:inherit;user-select:all}
 .steps{padding-left:20px}
-@media (max-width:760px){.hero .wrap,.feat .wrap,.plans .grid,.trust .grid{grid-template-columns:1fr}.hero{padding-block:8px 44px}.shot{width:min(280px,82%)}}
-@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+@media (max-width:900px){.plans .grid{grid-template-columns:1fr;max-width:520px}}
+@media (max-width:760px){.hero .wrap,.promise .wrap,.trust .grid{grid-template-columns:1fr}.hero{padding-block:8px 48px}.hero .tile{width:min(360px,92%)}
+  .frow,.frow:nth-of-type(even){grid-template-columns:1fr;gap:28px;padding-block:36px}.frow:nth-of-type(even) .ftext{order:0}.fvis .tile{width:min(340px,92%)}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><clipPath id="lc"><circle cx="60" cy="60" r="60"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E2659"/><stop offset="1" stop-color="#1F1B3A"/></linearGradient></defs><g clip-path="url(#lc)"><rect width="120" height="120" fill="url(#lg)"/><circle cx="74" cy="46" r="16" fill="#D9CCFF"/><circle cx="74" cy="46" r="25" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.95"/><circle cx="74" cy="46" r="34" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.8"/><circle cx="74" cy="46" r="43" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.62"/><circle cx="74" cy="46" r="52" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.46"/><circle cx="74" cy="46" r="61" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.3"/><circle cx="74" cy="46" r="70" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.18"/><path d="M34 78c.8 6 2.6 7.8 8.6 8.6c-6 .8-7.8 2.6-8.6 8.6c-.8-6-2.6-7.8-8.6-8.6c6-.8 7.8-2.6 8.6-8.6z" fill="#F3C46A"/></g></svg>Her Mind</a><nav class="links" aria-label="Site"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
+<div class="hero-bg" aria-hidden="true"></div>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="hmbg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#F4F1FE"/><stop offset="1" stop-color="#E3DDFA"/></radialGradient><linearGradient id="hmdot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D90E6"/><stop offset="1" stop-color="#8B7EDF"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#hmbg)"/><circle cx="32" cy="32" r="9.5" fill="url(#hmdot)"/><g fill="none" stroke="#A69BE8" stroke-width="1.4"><circle cx="32" cy="32" r="13.5" opacity=".95"/><circle cx="32" cy="32" r="17.5" opacity=".75"/><circle cx="32" cy="32" r="21.5" opacity=".55"/><circle cx="32" cy="32" r="25.5" opacity=".32"/></g></svg>Her Mind</a><nav class="links" aria-label="Site"><a href="#features">Features</a><a href="#plans">Plans</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
   <div>
     <p class="kicker">For iPhone</p>
-    <h1>Your second brain that knows you.</h1>
-    <p class="lede">Tell Her Mind anything, by typing or talking. It remembers what matters, plans your day around your energy, and keeps your days in order.</p>
-    <div class="cta"><a class="badge" data-appstore aria-label="Download Her Mind on the App Store" href="https://apps.apple.com/app/her-mind-ai-planner/id6836582992?ct=website&amp;mt=8"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="165" height="55" onerror="this.parentNode.classList.add('nobadge')"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.7-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Download on the App Store</span></a><span class="note">Start with 7 days of Pro, free.</span></div>
-    <p class="note trial">Pro free for 7 days, then $19.99 a month or $149.99 a year. Cancel anytime in iPhone Settings.</p>
+    <h1>Your whole day, <em>on one timeline.</em></h1>
+    <p class="lede">Your calendar, to-dos and routines together, with your free time shown in between. Lists, notes and habits that stay organised. Free to start.</p>
+    <div class="cta"><a class="badge" data-appstore aria-label="Download Her Mind on the App Store" href="https://apps.apple.com/app/her-mind-ai-planner/id6836582992?ct=website&amp;mt=8"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="165" height="55" onerror="this.parentNode.classList.add('nobadge')"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.7-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Download on the App Store</span></a><span class="note">Free to start. Pro free for 7 days.</span></div>
+    <p class="note trial">The timeline, lists, notes and habits are free. Try Pro free for 7 days, then $9.99 a month or $99.99 a year. Cancel anytime in iPhone Settings.</p>
   </div>
-  <div class="shot"><img src="img/chat.jpg" alt="Her Mind chat: one message becomes a memory, a rule, a to-do and a habit" width="786" height="1596"></div>
+  <div class="tile"><img src="img/today.jpg" alt="Her Mind Today: calendar, to-dos and routines on one timeline, with free time shown, and Call the bank fitted in at 10:40" width="720" height="1084"></div>
 </div></section>
-<section class="feat band" aria-label="What Her Mind does"><div class="wrap">
-  <div class="fcard"><p class="kicker">Chat</p><h3>Say it once. It lands in the right place.</h3><p class="say">“Call Mum at 5, keep my Sundays free, and I’m learning Spanish.”</p><p>That becomes a to-do with a time, a rule for planning your weeks, and something Her Mind remembers about you. Every change shows a receipt you can undo.</p></div>
-  <div class="fcard"><p class="kicker">Today</p><h3>One timeline for your whole day.</h3><p>Your schedules, to-dos and habits share one day. Her Mind finds each habit a free slot, moves things when plans change, and checks in like a friend.</p></div>
-  <div class="fcard"><p class="kicker">Energy</p><h3>Planned around how you really feel.</h3><p>With your permission, it reads sleep, steps and your cycle from Apple Health, and each morning it can suggest a lighter day when you need one.</p></div>
-  <div class="fcard"><p class="kicker">Journal</p><h3>A journal that writes itself.</h3><p>At the times you pick, it writes your journal for you from your chats, calendar, to-dos, habits and Apple Health, with energy, mood and where you were. Weekly recaps, a mind map that grows from your days, and search across everything.</p></div>
+
+<section class="promise" aria-label="What you get"><div class="wrap">
+  <div><span class="chip">Free</span><h3>See your whole day</h3><p>Your calendar, to-dos and routines on one timeline, kept in order.</p></div>
+  <div><span class="chip lite">Lite</span><h3>Say it once</h3><p>Write or say it the way you’d tell a friend. It lands on your day.</p></div>
+  <div><span class="chip pro">Pro</span><h3>Let it find the time</h3><p>Say how long something takes, and it fits into a free gap.</p></div>
 </div></section>
+
+<section class="feat" id="features" aria-label="Features"><div class="wrap">
+  <div class="sec-h"><p class="kicker">What it does for your day</p><h2>Plans that follow <em>your energy.</em></h2><p class="sec-p">Her Mind plans around your sleep, steps and cycle, so a tired day can be a lighter one.</p></div>
+
+  <div class="frow">
+    <div class="ftext"><span class="num">01</span><span class="chip">Free</span><h3>One timeline for your whole day</h3><p>Your calendar, to-dos and routines on one line. Each routine, like Morning, Night or prayer times, runs at its own hours. Free time of 30 minutes or more shows as one row, so you see what still fits.</p></div>
+    <div class="fvis"><div class="mock" role="img" aria-label="A morning on the Her Mind timeline: routine steps, a calendar event, a to-do and a free hour">
+      <div class="mh">Today <span>Thursday 17</span></div>
+      <div class="tl">
+        <span class="t">04:40</span><div class="r">Fajr <small>Morning</small></div>
+        <span class="t">05:15</span><div class="r">Reading <small>Morning</small></div>
+        <span class="t">06:00</span><div class="r">Glass of water <small>06:00–06:05</small></div>
+        <span class="t">07:00</span><div class="r cal tall">Gym class <small>07:00–08:00</small></div>
+        <span class="t">08:00</span><div class="r todo">Reply to Sara <small>08:00–08:15</small></div>
+        <span class="t"></span><div class="r free">1h 15m free <b>+ Plan</b></div>
+        <span class="t">09:30</span><div class="r cal">Team check-in <small>09:30–10:00</small></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="frow">
+    <div class="ftext"><span class="num">02</span><span class="chip">Free</span><h3>Lists, notes and habits that stay organised</h3><p>Lists and notes with sections. To-dos with priority, tags, subtasks and notes, in a List or Kanban view you can group by section, priority, date or tag. Habits grouped in routines with their own hours and days.</p></div>
+    <div class="fvis"><div class="tile"><img src="img/space.jpg" alt="Space in Her Mind: lists with sections, to-dos with dates and tags" width="720" height="1084" loading="lazy"></div></div>
+  </div>
+
+  <div class="frow">
+    <div class="ftext"><span class="num">03</span><span class="chip lite">Lite</span><h3>Say it once</h3><p class="say">“Dentist Friday 3pm, buy milk and eggs”</p><p>The dentist goes on Friday at 3pm, and milk and eggs go in Shopping. “Move gym to 6” or “done with laundry” works too. Type, talk, or send a photo or file, in English or Indonesian.</p></div>
+    <div class="fvis"><div class="tile"><img src="img/chat.jpg" alt="Chat in Her Mind: one message puts the dentist on Friday and milk and eggs in Shopping, each with Undo" width="720" height="1084" loading="lazy"></div></div>
+  </div>
+
+  <div class="frow">
+    <div class="ftext"><span class="num">04</span><span class="chip pro">Pro</span><h3>Find a time for me</h3><p>Say how long it takes. It goes into a free gap between your calendar and routines, and moves if your day changes.</p></div>
+    <div class="fvis"><div class="mock" role="img" aria-label="Call the bank, 20 minutes, fitted into a free gap at 10:40">
+      <div class="mh">Today <span>Thursday 17</span></div>
+      <div class="tl">
+        <span class="t">09:30</span><div class="r cal">Team check-in <small>09:30–10:00</small></div>
+        <span class="t">10:00</span><div class="r cal">Focus time <small>10:00–10:40</small></div>
+        <span class="t">10:40</span><div class="r new">Call the bank <small>10:40–11:00</small></div>
+        <span class="t">11:00</span><div class="r todo">Send the launch plan <small>11:00–11:30</small></div>
+        <span class="t">12:00</span><div class="r cal tall">Client review <small>12:00–13:30</small></div>
+      </div>
+      <div class="fit"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tx"><b>Call the bank</b><span>Find a time for me · 20 min</span></span><span class="ok">Fits at 10:40</span></div>
+    </div></div>
+  </div>
+
+  <div class="frow">
+    <div class="ftext"><span class="num">05</span><span class="chip lite">Lite</span><h3>Your energy and body</h3><p>Your energy hour by hour from your sleep, steps, cycle and journal, and a body card with sleep, steps, cycle and a daily body score. Ask what to drop on a tired day.</p></div>
+    <div class="fvis"><div class="tile"><img src="img/energy.jpg" alt="Energy in Her Mind: an hour-by-hour energy chart above the week and today’s timeline" width="720" height="1084" loading="lazy"></div></div>
+  </div>
+
+  <div class="frow">
+    <div class="ftext"><span class="num">06</span><span class="chip lite">Lite</span><h3>A journal written for you</h3><p>Every few hours, a few lines on how your day went, with an energy check. Reply to fix it. Reflect shows your week, insights and a map of what’s on your mind.</p></div>
+    <div class="fvis"><div class="tile"><img src="img/reflect.jpg" alt="Reflect in Her Mind: a map of what’s on your mind, and journal entries from yesterday" width="720" height="1084" loading="lazy"></div></div>
+  </div>
+
+  <div class="frow">
+    <div class="ftext"><span class="num">07</span><span class="chip pro">Pro</span><h3>Jobs done on a schedule</h3><p>The news you follow at 8, a dinner from your fridge list with missing items added to Shopping, your week ahead every Sunday, and a morning check on low-energy days. Results wait in Chat.</p></div>
+    <div class="fvis"><div class="tile"><img src="img/agent.jpg" alt="Agent tasks in Her Mind: week ahead, a recipe from the fridge and news, with their results in Chat" width="720" height="1084" loading="lazy"></div></div>
+  </div>
+</div></section>
+
+<section class="also" aria-label="Also in Her Mind"><div class="wrap"><div class="box">
+  <h3>Also in Her Mind</h3>
+  <ul><li>Hands-free calls in a natural voice <span class="chip pro">Pro</span></li><li>What I know about you, and your rules</li><li>Search everything you saved</li><li>Undo on every change</li><li>Pinned notes</li><li>Themes: Lavender, Pink, Light blue, Clean</li><li>Face ID</li></ul>
+  <p>Coming next: Google Calendar and Gmail in the app, and Her Mind for Android.</p>
+</div></div></section>
+
 <section class="plans" id="plans"><div class="wrap">
-  <h2>Two plans. Pro starts with a free week.</h2>
+  <p class="kicker">Plans</p>
+  <h2>Free to start. <em>Pick how much I do for you.</em></h2>
+  <p class="sec-p">Try everything in Pro free for 7 days. Your timeline and lists stay free.</p>
   <div class="grid">
-    <div class="plan pro"><span class="pill">7 days free</span><h3>Pro</h3><p class="p">$19.99 <small>a month</small></p><p class="note">or $149.99 a year, $12.50 a month</p>
-      <ul><li>Everything in Lite</li><li>More AI use each month, about two and a half times Lite</li><li>20 agent tasks, with web search</li><li>Voice calls: talk to Her Mind hands-free, with a natural voice</li><li>First access to new features</li></ul></div>
-    <div class="plan"><h3>Lite</h3><p class="p">$6.99 <small>a month</small></p><p class="note">or $59.99 a year, about $5 a month. Lite has no free trial.</p>
-      <ul><li>Chat, voice notes, photos and files</li><li>Lists, habits and a journal that writes itself</li><li>Apple Health and calendars</li><li>3 agent tasks</li><li>AI use each month for everyday chats and planning</li></ul></div>
+    <div class="plan">
+      <div class="ph"><h3>Free</h3></div><p class="p">$0</p><p class="sub">Plan your day by hand.</p>
+      <ul><li>Your calendar, to-dos and routines on one timeline, with your free time shown</li><li>Lists and notes, each with sections</li><li>To-dos with priority, tags and subtasks, in a List or Kanban view</li><li>Habits in routines like Morning and Night, at their own hours</li><li>9 lists, 99 to-dos in each, and 5 habits</li></ul>
+    </div>
+    <div class="plan">
+      <div class="ph"><h3>Lite</h3></div><p class="p">$4.99 <small>a month</small></p><p class="sub">or $49.99 a year, $4.17 a month</p>
+      <p class="plus">Everything in Free, plus</p>
+      <ul><li>Write “dentist Friday 3pm, buy milk” and it’s on Friday at 3pm and in your Shopping list</li><li>Your energy, hour by hour, from your sleep, steps and cycle</li><li>A journal about your days, written for you every few hours</li><li>Tell me your routine once, and I set it up with its times</li><li>To-dos that repeat, like every other Monday</li><li>Room for 299 lists and 299 habits</li></ul>
+    </div>
+    <div class="plan pro">
+      <div class="ph"><h3>Pro</h3><span class="chip pro">7 days free</span></div><p class="p">$9.99 <small>a month</small></p><p class="sub">or $99.99 a year, $8.33 a month</p>
+      <p class="plus">Everything in Lite, plus</p>
+      <ul><li><b>Find a time for me:</b> I fit plans into your schedule. If your day changes, I move them.</li><li>A morning check: on a low-energy day, I suggest what to move</li><li>Jobs I do for you on a schedule, like finding news you care about every morning</li><li>Call me and plan out loud, hands-free</li><li>About 2.5 times the monthly usage of Lite</li></ul>
+    </div>
   </div>
-  <p class="note" style="margin-top:16px">Prices in US dollars; the App Store shows your local price. Subscriptions renew automatically until you cancel in your iPhone’s Settings.</p>
-  <div class="cta" style="margin-top:22px"><a class="badge" data-appstore aria-label="Download Her Mind on the App Store" href="https://apps.apple.com/app/her-mind-ai-planner/id6836582992?ct=website&amp;mt=8"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="165" height="55" loading="lazy" onerror="this.parentNode.classList.add('nobadge')"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.7-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Download on the App Store</span></a></div>
+  <details class="compare"><summary>Compare the plans</summary>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>Free</th><th>Lite</th><th>Pro</th></tr></thead>
+      <tbody>
+        <tr><td>Lists, to-dos, notes and habits</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Lists</td><td>9</td><td>299</td><td>299</td></tr>
+        <tr><td>To-dos in each list</td><td>99</td><td>999</td><td>999</td></tr>
+        <tr><td>Habits</td><td>5</td><td>299</td><td>299</td></tr>
+        <tr><td>Your calendars on the timeline</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Plan your timeline by hand</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Chat: typing, dictation, voice notes, photos and files</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Energy and body cards from Apple Health</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Reflect: journal, week charts, insights, mind map</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Repeating to-dos</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Check-ins every few hours</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Find a time for to-dos and habits</td><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Natural voice and hands-free calls</td><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Agent tasks</td><td>No</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Monthly usage</td><td>None</td><td>Everyday use</td><td>About 2.5 times Lite</td></tr>
+        <tr><td>Extra Usage packs ($4.99)</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>New features first</td><td>No</td><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <p class="small">Prices in US dollars; the App Store shows your local price. The free week is once per person and includes a quarter of a month of Pro usage. Lite and Pro renew automatically unless you cancel at least 24 hours before the end of the trial or current period. Manage or cancel in iPhone Settings, under your name, then Subscriptions. Lite and Pro include monthly usage for Chat, check-ins and your journal. If it runs out, everything you saved keeps working, and you can add Extra Usage or wait for it to refill.</p>
+  <div class="cta" style="margin-top:24px"><a class="badge" data-appstore aria-label="Download Her Mind on the App Store" href="https://apps.apple.com/app/her-mind-ai-planner/id6836582992?ct=website&amp;mt=8"><img src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="165" height="55" loading="lazy" onerror="this.parentNode.classList.add('nobadge')"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.7-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>Download on the App Store</span></a></div>
 </div></section>
+
 <section class="trust" aria-label="Privacy"><div class="wrap">
-  <h2>Private by design.</h2>
+  <h2>Private <em>by design.</em></h2>
   <div class="grid">
-    <div><h3>You choose what AI sees</h3><p>Nothing goes to an AI service until you agree, and you can switch it off any time in Settings.</p></div>
-    <div><h3>Health stays summarized</h3><p>Apple Health is read on your iPhone. Only short summaries help plan your day. Never sold, never used for ads.</p></div>
+    <div><h3>You choose what AI sees</h3><p>Free uses no AI at all. On Lite and Pro, nothing goes to an AI service until you agree, and you can switch it off any time in Settings.</p></div>
+    <div><h3>Health stays summarised</h3><p>Apple Health is read on your iPhone. Only short summaries help plan your day. Never sold, never used for ads.</p></div>
     <div><h3>No account needed</h3><p>Use Her Mind without signing in. Sign in with Apple or Google only if you want a backup on another device.</p></div>
   </div>
 </div></section></main>
-<footer><div class="wrap"><span>© 2026 Her Apps · Her Mind, your second brain that knows you</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="delete-account.html">Delete your data</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Her Apps · Her Mind, your whole day on one timeline</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="delete-account.html">Delete your data</a></span></div></footer>
 <script>
 /* Bio links open this page with ?ct=instagram (etc.). Hand that campaign token on to every App Store link,
    so App Store Connect can show which channel brought each download. Visitors without ?ct= stay ct=website. */
