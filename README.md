@@ -5,13 +5,15 @@ https://herappsinc.github.io/her-mind-site/
 
 | Page | What it is |
 | --- | --- |
-| `index.html` | Landing page: App Store badge, features, plans, privacy |
+| `index.html` | Home page: App Store badge, the 7 features, Free / Lite / Pro plans, privacy |
 | `support.html` | Support and FAQ |
 | `privacy.html` | Privacy policy |
 | `terms.html` | Terms of use |
 | `delete-account.html` | How to delete your data |
 
-No build step: edit the HTML and push. Every page carries its own styles.
+No build step: edit the HTML and push. Every page carries its own styles (the calmer look: Inter text, Lora headlines, lavender `#6C60D6`).
+
+The home page follows the Her Mind feature guide: the 7 headline features in order, then the Free, Lite and Pro plans. The phone pictures in `img/` (`today`, `space`, `chat`, `energy`, `reflect`, `agent`, `call`) are the lower part of the App Store pictures, 720 px wide. `img/favicon.svg` and `img/apple-touch-icon.png` are the dot-with-pulse-rings icon.
 
 ## App Store link
 

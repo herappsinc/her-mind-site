@@ -4,57 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Her Mind Support</title>
-<meta name="description" content="Help with Her Mind: plans and billing, free trial, cancelling, permissions, PIN and your data.">
+<meta name="description" content="Help with Her Mind: the Free, Lite and Pro plans, the free trial, cancelling, permissions, PIN and your data.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;1,500&display=swap">
 <style>
-/* Layout: one centred column, 1080px max; legal pages narrow to 68ch for reading */
-:root{--ground:#F4F2FA;--card:#FFFFFF;--ink:#1F1B30;--muted:#5F5A73;--line:#E3DEF0;--accent:#5B4BB0;--accent-soft:#ECE8FB;--hero-a:#E9E0FC;--hero-b:#D6C9F8;--hero-c:#C6D4F7;--sun:#A8730F;--sun-bg:#FBF0D8;
-  --serif:'Fraunces','Iowan Old Style',Georgia,serif;--sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--shadow:0 1px 2px rgba(50,40,100,.05),0 18px 40px -16px rgba(95,80,180,.28)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#131116;--card:#1E1B22;--ink:#F2EEF6;--muted:#B0A9BC;--line:#35303D;--accent:#BDB0F4;--accent-soft:#2C2842;--hero-a:#3D2738;--hero-b:#30243F;--hero-c:#252848;--sun:#EBC27A;--sun-bg:#33291A;--shadow:0 0 0 1px rgba(255,255,255,.06),0 18px 40px -14px rgba(0,0,0,.7);color-scheme:dark}}
-:root[data-theme="dark"]{--ground:#131116;--card:#1E1B22;--ink:#F2EEF6;--muted:#B0A9BC;--line:#35303D;--accent:#BDB0F4;--accent-soft:#2C2842;--hero-a:#3D2738;--hero-b:#30243F;--hero-c:#252848;--sun:#EBC27A;--sun-bg:#33291A;--shadow:0 0 0 1px rgba(255,255,255,.06),0 18px 40px -14px rgba(0,0,0,.7);color-scheme:dark}
+/* Her Mind calmer look: Inter type, Lora headlines (as on the App Store pictures), soft lavender ground, white cards.
+   Layout: one centred column, 1120px max; legal pages narrow to 68ch for reading. */
+:root{--ground:#F5F5FC;--card:#FFFFFF;--ink:#1C1B22;--muted:#5A5866;--faint:#8E8C9B;--line:rgba(28,27,34,.08);--accent:#6C60D6;--accent-ink:#5C4FC6;--accent-soft:#ECE9FC;--chip:#EEEDF4;--grid:rgba(110,95,200,.07);
+  --hero-1:#E9E5FC;--hero-2:#F1EEFD;--glow-a:rgba(203,190,255,.7);--glow-b:rgba(178,196,255,.5);
+  --serif:'Lora','Iowan Old Style',Georgia,serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --shadow:0 1px 2px rgba(40,30,90,.04),0 14px 34px -18px rgba(70,60,150,.30);--shadow-lg:0 2px 6px rgba(40,30,90,.05),0 30px 60px -22px rgba(70,50,170,.38)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ground:#121014;--card:#1F1C22;--ink:#F2F2F4;--muted:#A3A3AB;--faint:#7A7882;--line:rgba(255,255,255,.08);--accent:#B5AEF5;--accent-ink:#C2B9FA;--accent-soft:#2A2640;--chip:#29262D;--grid:rgba(255,255,255,.035);
+  --hero-1:#1A1622;--hero-2:#121014;--glow-a:rgba(90,60,140,.40);--glow-b:rgba(120,70,170,.25);--shadow:0 0 0 1px rgba(255,255,255,.06);--shadow-lg:0 0 0 1px rgba(255,255,255,.07),0 30px 60px -20px rgba(0,0,0,.7);color-scheme:dark}}
+:root[data-theme="dark"]{--ground:#121014;--card:#1F1C22;--ink:#F2F2F4;--muted:#A3A3AB;--faint:#7A7882;--line:rgba(255,255,255,.08);--accent:#B5AEF5;--accent-ink:#C2B9FA;--accent-soft:#2A2640;--chip:#29262D;--grid:rgba(255,255,255,.035);
+  --hero-1:#1A1622;--hero-2:#121014;--glow-a:rgba(90,60,140,.40);--glow-b:rgba(120,70,170,.25);--shadow:0 0 0 1px rgba(255,255,255,.06);--shadow-lg:0 0 0 1px rgba(255,255,255,.07),0 30px 60px -20px rgba(0,0,0,.7);color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-header.top{padding-block:18px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header.top{padding-block:18px;position:relative;z-index:2}
+main{position:relative;z-index:1}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:500 21px/1 var(--serif)}
-.logo{width:34px;height:34px;flex:none}
-nav.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 21px/1 var(--serif);letter-spacing:-.01em}
+.logo{width:34px;height:34px;flex:none;border-radius:9px;box-shadow:0 0 0 1px rgba(108,96,214,.12)}
+nav.links{display:flex;gap:20px;flex-wrap:wrap;font-size:14.5px;font-weight:500}
 nav.links a{color:var(--muted);text-decoration:none}
 nav.links a:hover,nav.links a[aria-current]{color:var(--ink)}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;text-wrap:balance;margin:0}
-.hero{padding-block:28px 64px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.04}
-.hero p.lede{font-size:19px;color:var(--muted);max-width:34ch;margin:18px 0 26px}
-.cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.store{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--ground);font-weight:600;text-decoration:none}
-.store svg{width:20px;height:20px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;text-wrap:balance;margin:0}
+h1 em,h2 em{font-style:italic;font-weight:500;color:var(--accent-ink)}
+.kicker{font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
 .note{font-size:14px;color:var(--muted)}
-.shot{justify-self:center;width:min(320px,100%);border-radius:44px;padding:10px;background:#1F1B30;box-shadow:var(--shadow)}
-.shot img{display:block;width:100%;height:auto;border-radius:35px}
-.band{background:radial-gradient(90% 120% at 0% 0%,var(--hero-a),transparent 60%),linear-gradient(135deg,var(--hero-b),var(--hero-c));}
-section.feat{padding-block:56px}
-.feat .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.fcard{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
-.fcard h3{font-size:24px}
-.fcard p{margin:0;color:var(--muted)}
-.fcard .say{font-family:var(--serif);font-size:17px;color:var(--ink);background:var(--accent-soft);border-radius:16px 16px 16px 4px;padding:10px 14px;align-self:flex-start;max-width:100%}
-.kicker{font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+/* hero: soft lavender glow and a faint grid, like the App Store pictures */
+.hero-bg{position:absolute;left:0;right:0;top:0;height:980px;z-index:0;background:radial-gradient(55% 60% at 88% 35%,var(--glow-b),transparent 70%),radial-gradient(60% 70% at 8% 0%,var(--glow-a),transparent 70%),linear-gradient(var(--hero-1),var(--hero-2) 70%,var(--ground))}
+.hero-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);pointer-events:none}
+.hero{position:relative;padding-block:24px 72px}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,6.6vw,72px);line-height:1.03}
+.hero p.lede{font-size:19px;line-height:1.55;color:var(--muted);max-width:39ch;margin:20px 0 28px}
+.cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+/* Official Apple badge; if Apple's image host fails, the text pill shows instead */
+.badge{display:inline-block;border-radius:10px;text-decoration:none;flex:none}
+.badge img{display:block;width:165px;height:55px;font-size:13px;color:var(--ink)}
+.badge span{display:none;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--ground);font-weight:600}
+.badge span svg{width:20px;height:20px}
+.badge.nobadge img{display:none}
+.badge.nobadge span{display:inline-flex}
+.note.trial{margin:14px 0 0;max-width:44ch}
+.tile{border-radius:32px;overflow:hidden;box-shadow:var(--shadow-lg);background:var(--card);line-height:0}
+.tile img{display:block;width:100%;height:auto}
+.hero .tile{justify-self:center;width:min(440px,100%)}
+/* three promises */
+.promise{padding-block:8px 24px}
+.promise .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.promise .wrap>div{background:var(--card);border-radius:22px;padding:20px 22px;box-shadow:var(--shadow)}
+.promise h3{font-size:21px;margin:10px 0 4px}
+.promise p{margin:0;color:var(--muted);font-size:15px}
+/* plan chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--sans);letter-spacing:.02em;padding:6px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip.lite{background:var(--accent-soft);color:var(--accent-ink)}
+.chip.pro{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip.pro{color:#141318}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip.pro{color:#141318}}
+/* features: one row each, text beside a picture */
+section.feat{padding-block:56px 24px}
+.sec-h{max-width:760px;margin-bottom:12px}
+.sec-h h2,.plans h2,.trust h2{font-size:clamp(32px,4.6vw,46px);line-height:1.08}
+.sec-p{color:var(--muted);font-size:17px;max-width:52ch;margin:14px 0 0}
+.frow{display:grid;grid-template-columns:1fr minmax(0,400px);gap:56px;align-items:center;padding-block:44px;border-bottom:1px solid var(--line)}
+.frow:last-of-type{border-bottom:0}
+.frow:nth-of-type(even){grid-template-columns:minmax(0,400px) 1fr}
+.frow:nth-of-type(even) .ftext{order:2}
+.ftext .num{font:600 13px/1 var(--sans);color:var(--faint);margin-right:10px}
+.ftext h3{font-size:clamp(28px,3.4vw,36px);line-height:1.12;margin:14px 0 12px}
+.ftext p{margin:0;color:var(--muted);font-size:17px;max-width:46ch}
+.say{font-size:16px;color:var(--ink);background:var(--card);box-shadow:var(--shadow);border-radius:18px 18px 18px 6px;padding:12px 16px;display:inline-block;margin:4px 0 16px;max-width:100%}
+.fvis .tile{width:min(400px,100%);margin-inline:auto}
+/* drawn cards for the timeline and Find a time rows */
+.mock{background:var(--card);border-radius:28px;box-shadow:var(--shadow-lg);padding:22px 20px;font-size:14px;width:min(400px,100%);margin-inline:auto}
+.mock .mh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:12px}
+.mock .mh span{font-weight:500;color:var(--faint);font-size:13px}
+.tl{display:grid;grid-template-columns:46px 1fr;row-gap:7px;align-items:center}
+.tl .t{color:var(--faint);font-size:12.5px;font-variant-numeric:tabular-nums}
+.tl .r{border-radius:10px;padding:7px 11px;background:var(--accent-soft);font-weight:600;font-size:13.5px;display:flex;justify-content:space-between;gap:8px}
+.tl .r small{font-weight:500;color:var(--muted);font-size:12px}
+.tl .r.cal{background:rgba(63,127,230,.12)}
+.tl .r.todo{background:var(--chip)}
+.tl .r.tall{padding-block:12px}
+.tl .free{border:1.5px dashed rgba(108,96,214,.35);background:transparent;color:var(--accent-ink);font-weight:600}
+.tl .free b{font:600 12px/1 var(--sans);background:var(--accent);color:#fff;border-radius:999px;padding:5px 9px}
+.fit{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:22px;box-shadow:var(--shadow-lg);padding:14px 16px;margin:16px -6px 0;position:relative}
+.fit .ic{width:42px;height:42px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.fit .ic svg{width:20px;height:20px}
+.fit .tx{flex:1;min-width:0}
+.fit .tx b{display:block;font-size:16px}
+.fit .tx span{color:var(--muted);font-size:13.5px}
+.fit .ok{font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:12px;padding:8px 11px;white-space:nowrap;font-size:14px}
+.tl .r.new{background:var(--accent);color:#fff}
+.tl .r.new small{color:rgba(255,255,255,.8)}
+:root[data-theme="dark"] .tl .r.new{color:#141318}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tl .r.new{color:#141318}:root:not([data-theme="light"]) .tl .r.new small{color:rgba(20,19,24,.7)}}
+.also{padding-block:8px 56px}
+.also .box{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+.also h3{font-size:22px;margin-bottom:14px}
+.also ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.also li{background:var(--chip);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500}
+.also li .chip{margin-left:6px;padding:3px 7px;font-size:11px}
+.also p{margin:16px 0 0;color:var(--muted);font-size:15px}
+/* plans */
 section.plans{padding-block:64px}
-.plans h2,.trust h2{font-size:clamp(30px,4.4vw,42px)}
-.plans .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:26px}
-.plan{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
-.plan.pro{outline:2px solid var(--accent)}
-.plan .p{font:500 34px/1 var(--serif)}
-.plan .p small{font:14px var(--sans);color:var(--muted)}
-.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.plan li{display:flex;gap:9px}
-.plan li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:10px}
-.pill{align-self:flex-start;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sun-bg);color:var(--sun)}
+.plans .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;align-items:start}
+.plan{background:var(--card);border-radius:28px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.plan.pro{box-shadow:0 0 0 2px var(--accent),var(--shadow-lg)}
+.plan .ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plan h3{font-size:26px}
+.plan .p{font:600 36px/1 var(--serif);margin-top:6px}
+.plan .p small{font:500 14px var(--sans);color:var(--muted)}
+.plan .sub{font-size:14px;color:var(--muted);margin:-2px 0 6px}
+.plan .plus{font-weight:600;font-size:14.5px;margin:4px 0 0}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px}
+.plan li{position:relative;padding-left:17px}
+.plan li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.plan li b{font-weight:600}
+.small{font-size:13.5px;color:var(--muted);max-width:80ch;margin:20px 0 0}
+details.compare{margin-top:24px}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--accent-soft)}
+td:not(:first-child),th:not(:first-child){text-align:center}
+.doc td:not(:first-child),.doc th:not(:first-child){text-align:left}
 section.trust{padding-block:12px 64px}
 .trust .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
 .trust .grid div{border-top:1px solid var(--line);padding-top:14px}
@@ -63,41 +144,40 @@ section.trust{padding-block:12px 64px}
 footer{border-top:1px solid var(--line);padding-block:28px 40px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted)}
+/* legal and help pages */
 .doc{max-width:720px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:20px 72px}
-.doc h1{font-size:clamp(34px,5vw,48px);line-height:1.1}
+.doc h1{font-size:clamp(36px,5vw,50px);line-height:1.1}
 .doc .upd{color:var(--muted);font-size:14px;margin:10px 0 28px}
-.doc h2{font-size:24px;margin:36px 0 10px}
-.doc h3{font-size:18px;margin:22px 0 6px;font-family:var(--sans);font-weight:600;letter-spacing:0}
+.doc h2{font-size:25px;margin:38px 0 10px}
+.doc h3{font-size:17px;margin:22px 0 6px;font-family:var(--sans);font-weight:600;letter-spacing:0}
 .doc p,.doc li{max-width:68ch}
 .doc .lead{font-size:18px;color:var(--muted)}
-.tbl{overflow-x:auto;margin:14px 0}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font-weight:600;background:var(--accent-soft)}
 details{background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);margin:10px 0}
 summary{cursor:pointer;font-weight:600}
 details p,details ol,details ul{margin:10px 0 2px}
 .mail{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-weight:600}
 .mail code{font:inherit;user-select:all}
 .steps{padding-left:20px}
-@media (max-width:760px){.hero .wrap,.feat .wrap,.plans .grid,.trust .grid{grid-template-columns:1fr}.hero{padding-block:8px 44px}.shot{width:min(280px,82%)}}
-@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+@media (max-width:900px){.plans .grid{grid-template-columns:1fr;max-width:520px}}
+@media (max-width:760px){.hero .wrap,.promise .wrap,.trust .grid{grid-template-columns:1fr}.hero{padding-block:8px 48px}.hero .tile{width:min(360px,92%)}
+  .frow,.frow:nth-of-type(even){grid-template-columns:1fr;gap:28px;padding-block:36px}.frow:nth-of-type(even) .ftext{order:0}.fvis .tile{width:min(340px,92%)}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><clipPath id="lc"><circle cx="60" cy="60" r="60"/></clipPath><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E2659"/><stop offset="1" stop-color="#1F1B3A"/></linearGradient></defs><g clip-path="url(#lc)"><rect width="120" height="120" fill="url(#lg)"/><circle cx="74" cy="46" r="16" fill="#D9CCFF"/><circle cx="74" cy="46" r="25" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.95"/><circle cx="74" cy="46" r="34" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.8"/><circle cx="74" cy="46" r="43" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.62"/><circle cx="74" cy="46" r="52" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.46"/><circle cx="74" cy="46" r="61" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.3"/><circle cx="74" cy="46" r="70" fill="none" stroke="#A897F4" stroke-width="1.5" opacity="0.18"/><path d="M34 78c.8 6 2.6 7.8 8.6 8.6c-6 .8-7.8 2.6-8.6 8.6c-.8-6-2.6-7.8-8.6-8.6c6-.8 7.8-2.6 8.6-8.6z" fill="#F3C46A"/></g></svg>Her Mind</a><nav class="links" aria-label="Site"><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="hmbg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#F4F1FE"/><stop offset="1" stop-color="#E3DDFA"/></radialGradient><linearGradient id="hmdot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9D90E6"/><stop offset="1" stop-color="#8B7EDF"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#hmbg)"/><circle cx="32" cy="32" r="9.5" fill="url(#hmdot)"/><g fill="none" stroke="#A69BE8" stroke-width="1.4"><circle cx="32" cy="32" r="13.5" opacity=".95"/><circle cx="32" cy="32" r="17.5" opacity=".75"/><circle cx="32" cy="32" r="21.5" opacity=".55"/><circle cx="32" cy="32" r="25.5" opacity=".32"/></g></svg>Her Mind</a><nav class="links" aria-label="Site"><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
 <main><article class="doc">
 <h1>Support</h1><p class="upd">We usually reply within two working days.</p>
 <p class="mail">Email us: <code>herappsinc@gmail.com</code> <a href="mailto:herappsinc@gmail.com?subject=Her%20Mind%20support">Open email</a></p>
-<p>Please include your iPhone model, iOS version, and what you tapped before the problem. In the app, Account, About, Send feedback opens an email with the right address.</p>
+<p>Please include your iPhone model, iOS version, and what you tapped before the problem. In the app, Me, Settings, About, Send feedback opens an email with the right address.</p>
 
 <h2>Plans and billing</h2>
-<details><summary>What’s the difference between Lite and Pro?</summary><p>Both include chat, voice notes, photos and files, natural voice replies, lists, the journal, Apple Health and calendars. Pro adds calls with Her Mind, more than twice the monthly AI of Lite, 20 scheduled tasks with web search, and first access to new features.</p></details><details><summary>How does the free trial work?</summary><p>New subscribers get 7 days of Pro free. You can cancel any time before the trial ends and you won’t be charged. One free trial per Apple ID.</p></details><details><summary>How do I cancel?</summary><ol class="steps"><li>Open the iPhone Settings app.</li><li>Tap your name, then Subscriptions.</li><li>Tap Her Mind, then Cancel Subscription.</li></ol><p>You keep your plan until the end of the period you paid for. Deleting the app does not cancel a subscription.</p></details><details><summary>How do I switch between Lite and Pro?</summary><p>In Her Mind: Account, Your plan, Manage. Moving up to Pro starts right away and Apple credits what’s left of Lite. Moving down to Lite starts at your next renewal.</p></details><details><summary>I paid but don’t see my plan</summary><p>In Her Mind, open the plan screen and tap Restore purchases, using the same Apple ID you paid with. If it still doesn’t show, email us with the date of purchase.</p></details><details><summary>Can I get a refund?</summary><p>Apple handles all payments and refunds. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details><details><summary>What happens if I use up my monthly AI?</summary><p>Each plan includes a monthly AI allowance, shown in Account as This month’s AI. If you use it up, your lists, journal, reminders and planner keep working, and chat files things with simple rules on your iPhone. AI answers come back when it refills, or right away if you add Extra AI ($4.99). On Lite you can also upgrade to Pro, which has more than twice the monthly AI.</p></details>
+<details><summary>What’s in Free, Lite and Pro?</summary><p><b>Free</b> ($0) is your calendar, to-dos and routines on one timeline, plus lists, notes and habits, planned by hand: up to 9 lists, 99 to-dos in each list and 5 habits. Free uses no AI.</p><p><b>Lite</b> ($4.99 a month or $49.99 a year) adds Chat (typing, dictation, voice notes, photos and files), your energy and body cards from Apple Health, Reflect with a journal written for you, check-ins every few hours, repeating to-dos, and room for 299 lists, 999 to-dos in each list and 299 habits.</p><p><b>Pro</b> ($9.99 a month or $99.99 a year) adds Find a time for me, a natural voice and hands-free calls, agent tasks that run on a schedule, about 2.5 times the monthly usage of Lite, and new features first.</p><p>Prices are in US dollars; the App Store shows your local price.</p></details><details><summary>How does the free trial work?</summary><p>You can try Pro free for 7 days, once per person. The free week includes a quarter of a month of Pro usage. Cancel at least 24 hours before the trial ends and you won’t be charged.</p></details><details><summary>How do I cancel?</summary><ol class="steps"><li>Open the iPhone Settings app.</li><li>Tap your name, then Subscriptions.</li><li>Tap Her Mind, then Cancel Subscription.</li></ol><p>You keep your plan until the end of the period you paid for. Deleting the app does not cancel a subscription.</p></details><details><summary>How do I change my plan?</summary><p>In Her Mind, tap Me, then Plan. Moving up to Pro starts right away and Apple credits what’s left of Lite. Moving down to Lite starts at your next renewal.</p></details><details><summary>What happens if I move down a plan or cancel?</summary><p>Your data always stays. From Pro to Lite, agent tasks pause and stay in Agent tasks, and Find a time turns off: to-dos and habits keep the times they have now. On Free, the assistant turns off (Chat, check-ins, journal writing, energy and Apple Health), and your lists, notes, habits and past journal entries stay. A card on Me shows what’s paused, and moving back up turns it all on again.</p></details><details><summary>I paid but don’t see my plan</summary><p>In Her Mind, open the plan screen and tap Restore purchases, using the same Apple ID you paid with. If it still doesn’t show, email us with the date of purchase.</p></details><details><summary>Can I get a refund?</summary><p>Apple handles all payments and refunds. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p></details><details><summary>What happens if I use up my monthly usage?</summary><p>Lite and Pro include monthly usage for Chat, check-ins and your journal. If it runs out, everything you saved keeps working. You can add Extra Usage ($4.99) in Me, then Plan, or wait for it to refill. On Lite you can also move to Pro, which has about 2.5 times the usage.</p></details>
 <h2>Using Her Mind</h2>
-<details><summary>Do I need an account?</summary><p>No. Without an account, your data stays on your iPhone. Sign in with Apple or Google from Account if you want a backup and to use Her Mind on a new phone.</p></details><details><summary>Why does Her Mind ask before using AI?</summary><p>Her Mind uses Claude by Anthropic to understand your messages, and ElevenLabs for a natural voice. It asks before sending anything, and you can change your choice in Account, Settings, AI and privacy. Without AI, it still files to-dos, notes and habits with simple rules on your iPhone.</p></details><details><summary>Apple Health, calendars or location aren’t showing</summary><p>Her Mind can only use what you allow. Open the iPhone Settings app, then Privacy &amp; Security, and check Health, Calendars and Location Services for Her Mind. In the Health app, check Sharing, Apps, Her Mind. Then reopen Her Mind.</p></details><details><summary>Can I use Google Calendar or Gmail?</summary><p>Google calendars that you’ve added to your iPhone’s Calendar app already show up. Direct Google Calendar and Gmail support is on our roadmap.</p></details><details><summary>I forgot my PIN</summary><p>If you’re signed in, tap Forgot your PIN on the lock screen and sign in again, then set a new PIN in Settings. Without an account, your data lives only on your iPhone, so the PIN can’t be reset: you can erase Her Mind and start fresh. If Face ID is on, you can still unlock with Face ID.</p></details><details><summary>How do I take the tour again?</summary><p>Account, About, Take the tour. It uses sample data, and your own data comes back afterwards.</p></details>
+<details><summary>Do I need an account?</summary><p>No sign-up is needed. Her Mind quietly makes a private account for you on our server when you start, so your data is stored safely. Sign in with Apple or Google from Me if you want to use Her Mind on a new phone.</p></details><details><summary>Why does Her Mind ask before using AI?</summary><p>Her Mind uses Claude by Anthropic to understand your messages, and ElevenLabs for a natural voice. It asks before sending anything, and you can change your choice in Me, Settings, AI and privacy. Free uses no AI at all: you plan your timeline, lists and habits by hand.</p></details><details><summary>Apple Health or calendars aren’t showing</summary><p>Her Mind can only use what you allow. Open the iPhone Settings app, then Privacy &amp; Security, and check Health and Calendars for Her Mind. In the Health app, check Sharing, Apps, Her Mind. Then reopen Her Mind.</p></details><details><summary>Can I use Google Calendar or Gmail?</summary><p>Google calendars that you’ve added to your iPhone’s Calendar app already show up. Direct Google Calendar and Gmail support is on our roadmap.</p></details><details><summary>I forgot my PIN</summary><p>If you’re signed in, tap Forgot your PIN on the lock screen and sign in again, then set a new PIN in Settings. If you haven’t signed in with Apple or Google, the PIN can’t be reset: you can erase Her Mind and start fresh. If Face ID is on, you can still unlock with Face ID.</p></details><details><summary>How do I take the tour again?</summary><p>Me, Settings, About, Take the tour. It uses sample data, and your own data comes back afterwards.</p></details>
 <h2>Your data</h2>
-<details><summary>How do I delete my data or account?</summary><p>See <a href="delete-account.html">Delete your data</a>. In short: Account, Settings, Delete account, then type Erase Account to confirm. To start fresh and keep your account, tap Erase all data and type Erase Data.</p></details><details><summary>Where can I read the privacy policy?</summary><p>Here: <a href="privacy.html">Privacy Policy</a>. The terms are here: <a href="terms.html">Terms of Use</a>.</p></details>
+<details><summary>How do I delete my data or account?</summary><p>See <a href="delete-account.html">Delete your data</a>. In short: Me, Settings, Account, Delete account, then type Erase Account to confirm. To start fresh and keep your account, tap Erase all data and type Erase Data.</p></details><details><summary>Where can I read the privacy policy?</summary><p>Here: <a href="privacy.html">Privacy Policy</a>. The terms are here: <a href="terms.html">Terms of Use</a>.</p></details>
 </article></main>
-<footer><div class="wrap"><span>© 2026 Her Apps · Her Mind, your second brain that knows you</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="delete-account.html">Delete your data</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Her Apps · Her Mind, your whole day on one timeline</span><span><a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="delete-account.html">Delete your data</a></span></div></footer>
 </body>
 </html>
